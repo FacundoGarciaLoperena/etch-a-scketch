@@ -6,12 +6,12 @@ function addSquares(number) {
     square.style.width = `${widthContainer / number}px`;
     square.addEventListener("mouseenter", () => {
       if (square.classList.contains("painted")) {
-        square.style.opacity = Number(square.style.opacity) + 0.1;
+        square.style.opacity = Number(square.style.opacity) + 0.2;
         return;
       } else {
         square.style.backgroundColor = getRandomColor();
         square.classList.toggle("painted");
-        square.style.opacity = 0.1;
+        square.style.opacity = 0.2;
       }
     });
     square.classList.toggle("square");
