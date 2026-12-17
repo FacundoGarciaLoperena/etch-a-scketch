@@ -5,7 +5,14 @@ function addSquares(number) {
     const square = document.createElement("div");
     square.style.width = `${widthContainer / number}px`;
     square.addEventListener("mouseenter", () => {
-      square.style.backgroundColor = "red";
+      if (square.classList.contains("painted")) {
+        square.style.opacity = Number(square.style.opacity) + 0.1;
+        return;
+      } else {
+        square.style.backgroundColor = getRandomColor();
+        square.classList.toggle("painted");
+        square.style.opacity = 0.1;
+      }
     });
     square.classList.toggle("square");
     container.append(square);
@@ -13,8 +20,8 @@ function addSquares(number) {
 }
 
 addSquares(16);
-const btn = document.querySelector("button");
 
+const btn = document.querySelector("button");
 btn.addEventListener("click", () => {
   let size = Number(prompt("How many squares per side should the grid have"));
   if (size > 100 || size < 1) {
@@ -29,3 +36,12 @@ btn.addEventListener("click", () => {
   });
   addSquares(size);
 });
+
+function getRandomColor() {
+  var letters = "0123456789ABCDEF";
+  var color = "#";
+  for (var i = 0; i < 6; i++) {
+    color += letters[Math.floor(Math.random() * 16)];
+  }
+  return color;
+}
