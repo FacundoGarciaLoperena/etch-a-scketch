@@ -17,7 +17,6 @@ body {
 .square {
   margin: 0;
   border: 0;
-  flex: 0 0 6.25%;
   aspect-ratio: 1;
   box-sizing: border-box;
 }
